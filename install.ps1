@@ -68,7 +68,7 @@ Set shell = CreateObject("WScript.Shell")
 Set fso = CreateObject("Scripting.FileSystemObject")
 root = fso.GetParentFolderName(WScript.ScriptFullName)
 cmd = "powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -WindowStyle Hidden -File """ & root & "\BingWallpaperLite.ps1"""
-shell.Run cmd, 0, False
+WScript.Quit shell.Run(cmd, 0, True)
 "@
 [System.IO.File]::WriteAllText($Launcher, ($vbs -replace "`n", "`r`n"), (New-Object System.Text.ASCIIEncoding))
 Write-Host "Launcher written: $Launcher"

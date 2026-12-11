@@ -36,6 +36,7 @@ if ($task) {
         Write-Warning "Cannot remove the task '$TaskName': $($_.Exception.Message)"
         Write-Warning 'It was created by an administrator; run this script as Administrator, or use:'
         Write-Warning "  schtasks /Delete /TN `"$TaskName`" /F"
+        throw
     }
 } else {
     Write-Host "Scheduled task not present: $TaskName"

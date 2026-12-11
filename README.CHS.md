@@ -39,7 +39,7 @@
 
 ```powershell
 # 1. 克隆到任意目录（示例）
-git clone https://github.com/<you>/BingWallpaperLite.git C:\Tools\BingWallpaperLite
+git clone https://github.com/minzhon/BingWallpaperLite.git C:\Tools\BingWallpaperLite
 cd C:\Tools\BingWallpaperLite
 
 # 2. 立刻换一次壁纸看看效果

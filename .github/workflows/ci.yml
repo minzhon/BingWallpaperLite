@@ -19,13 +19,15 @@ jobs:
       fail-fast: false
       matrix:
         shell: [powershell, pwsh]
+    defaults:
+      run:
+        shell: ${{ matrix.shell }}
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
 
       - name: Check PowerShell syntax and JSON
-        shell: ${{ matrix.shell }}
         run: |
           $ErrorActionPreference = 'Stop'
           foreach ($file in Get-ChildItem -LiteralPath . -Filter '*.ps1' -File) {

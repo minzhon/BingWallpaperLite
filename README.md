@@ -110,6 +110,7 @@ desktop immediately, so this project uses only that route.
 - Triggers: daily at `00:10`, and one minute after logon (`StartWhenAvailable`
   catches up a missed run)
 - Action: `wscript.exe "run-hidden.vbs"` -- hidden PowerShell, no console flash
+- The launcher waits for PowerShell and returns its exit code to Task Scheduler.
 - Runs as the current user, interactive, limited privileges
 - On failure: retried twice, five minutes apart; 15-minute execution limit
 
@@ -117,9 +118,13 @@ desktop immediately, so this project uses only that route.
 delete downloaded images and logs. The current wallpaper is never reverted.
 
 If an earlier installation created the task from an elevated shell, Windows only
-lets administrators change it: `install.ps1` and `uninstall.ps1` then warn and
-keep going, and you should re-run them once from an Administrator prompt (or use
+lets administrators change it. `install.ps1` warns and keeps going;
+`uninstall.ps1` reports the error and stops without deleting the launcher or data.
+Re-run the affected script once from an Administrator prompt (or use
 `schtasks /Delete /TN BingWallpaperLite-Daily /F`).
+
+After updating an existing installation, run `install.ps1 -SkipFirstRun` again
+to regenerate the hidden launcher without refreshing the wallpaper.
 
 ## Files
 

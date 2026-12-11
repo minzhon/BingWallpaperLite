@@ -109,8 +109,11 @@ SystemParametersInfo(SPI_SETDESKWALLPAPER, …, SPIF_UPDATEINIFILE|SPIF_SENDCHAN
 
 - 触发：每天 `00:10`；以及每次登录后 1 分钟（错过会补跑）
 - 动作：`wscript.exe "run-hidden.vbs"` → 隐藏窗口启动 PowerShell，**不会闪黑框**
+- 启动器等待 PowerShell 结束，并将退出码传给计划任务，以便识别失败。
 - 身份：当前用户、交互式、普通权限
 - 失败重试 2 次（间隔 5 分钟），单次最长 15 分钟
+
+更新已有安装后，再运行一次 `install.ps1 -SkipFirstRun`，即可重新生成隐藏启动器，不会立即刷新壁纸。
 
 ## 文件说明
 
@@ -151,6 +154,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\uninstall.ps1 -RemoveData
 ```
 
 卸载只删计划任务和启动器，**不会**把壁纸改回去。
+如果删除计划任务失败，脚本会报错停止，保留启动器和数据（即使指定了 `-RemoveData`）。
 
 ## 已验证
 

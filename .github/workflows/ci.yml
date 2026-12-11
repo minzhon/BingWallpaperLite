@@ -1,0 +1,44 @@
+name: Windows CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  syntax:
+    name: Syntax (${{ matrix.shell }})
+    runs-on: windows-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        shell: [powershell, pwsh]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Check PowerShell syntax and JSON
+        shell: ${{ matrix.shell }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          foreach ($file in Get-ChildItem -LiteralPath . -Filter '*.ps1' -File) {
+            $tokens = $null
+            $parseErrors = $null
+            $null = [System.Management.Automation.Language.Parser]::ParseFile(
+              $file.FullName, [ref]$tokens, [ref]$parseErrors
+            )
+            if ($parseErrors.Count -gt 0) {
+              throw "Syntax errors in $($file.Name): $($parseErrors | Out-String)"
+            }
+            Write-Host "OK: $($file.Name)"
+          }
+          Get-Content -LiteralPath .\config.json -Raw -Encoding UTF8 |
+            ConvertFrom-Json -ErrorAction Stop | Out-Null
+          Write-Host 'OK: config.json'

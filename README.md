@@ -29,7 +29,7 @@ minutes and audit end to end.
 ## Quick start
 
 ```powershell
-git clone https://github.com/<you>/BingWallpaperLite.git C:\Tools\BingWallpaperLite
+git clone https://github.com/minzhon/BingWallpaperLite.git C:\Tools\BingWallpaperLite
 cd C:\Tools\BingWallpaperLite
 
 # Refresh once, right now
